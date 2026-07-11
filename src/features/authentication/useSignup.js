@@ -7,8 +7,11 @@ export function useSignup() {
     mutationFn: signupApi,
     onSuccess: (user) => {
       toast.success(
-        "Account successfully created! Please verufy the new account from the user's email address."
+        `Account successfully created for ${user.email}! Please verify the new account from the email address.`,
       );
+    },
+    onError: (err) => {
+      toast.error(err.message);
     },
   });
 
